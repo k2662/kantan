@@ -18,7 +18,7 @@ jobs:
   # The commit messages, and a run of the app. A run by hand has no pushed
   # commits to check.
   commits-and-smoke:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -76,11 +76,11 @@ jobs:
             sandbox = false
 
       - name: Tests
-        run: nix build --no-link --print-build-logs .#checks.aarch64-darwin.kantan-tests
+        run: nix build --no-link --print-build-logs .#checks.x86_64-darwin.kantan-tests
 
   # Every flake output evaluating, and every check but the tests building.
   checks:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -96,9 +96,9 @@ jobs:
 
       - name: Checks
         run: |
-          nix eval --raw .#checks.aarch64-darwin --apply '
+          nix eval --raw .#checks.x86_64-darwin --apply '
             checks: builtins.concatStringsSep "\n" (
-              map (name: ".#checks.aarch64-darwin." + name)
+              map (name: ".#checks.x86_64-darwin." + name)
                 (builtins.attrNames (removeAttrs checks [ "kantan-tests" ])))
           ' | xargs nix build --no-link --print-build-logs
 
