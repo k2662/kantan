@@ -31,7 +31,7 @@ jobs:
   # the GitHub Release with the tarballs, bottles and their checksums attached.
   release:
     needs: actions-lock
-    runs-on: macos-26
+    runs-on: macos-15-intel
     permissions:
       contents: write
       # For the build provenance attestation.
@@ -72,8 +72,8 @@ jobs:
       - name: Build
         run: |
           nix build --print-build-logs \
-            .#checks.aarch64-darwin.release-smoke \
-            .#checks.aarch64-darwin.homebrew-bottles \
+            .#checks.x86_64-darwin.release-smoke \
+            .#checks.x86_64-darwin.homebrew-bottles \
             .#release-assets \
             .#homebrew-tap
           cp -rL "$(nix path-info .#release-assets)" dist
