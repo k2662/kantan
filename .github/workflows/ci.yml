@@ -64,7 +64,7 @@ jobs:
   # kantan's tests, on a runner of their own: they build kantan for testing,
   # apart from the builds the other checks use.
   tests:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7.0.1
         with:
