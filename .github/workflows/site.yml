@@ -24,7 +24,7 @@ jobs:
   # Builds the site's pages from the ref given, or the latest release, with
   # the docs of the newest release of each major.minor version.
   build:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v7.0.1
         with:
